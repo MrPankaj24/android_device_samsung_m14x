@@ -1,12 +1,12 @@
 # Copyright (C) 2026 The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
 
-# Galaxy F14 5G / M14 5G Exynos (SM-E146B) — codename m14x
+# Galaxy M14 5G / M14 5G Exynos (SM-M146B) — codename m14x
 
 PRODUCT_DEVICE := m14x
 PRODUCT_NAME := lineage_m14x
 PRODUCT_BRAND := samsung
-PRODUCT_MODEL := SM-E146B
+PRODUCT_MODEL := SM-M146B
 PRODUCT_MANUFACTURER := samsung
 
 # Shipping API (vendor is VNDK 33 / first_api 33)
