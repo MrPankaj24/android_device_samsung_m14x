@@ -68,3 +68,17 @@ cc_library_shared {
     compile_multilib: "64",
     vendor: true,
 }
+
+prebuilt_hidl_interfaces {
+    name: "hidl_samsung_m14x_interfaces",
+    interfaces: [
+        "vendor.samsung.hardware.bluetooth@2.0::ISehBluetooth",
+        "vendor.samsung.hardware.security.drk@2.0::ISehDrk",
+        "vendor.samsung.hardware.tlc.iccc@1.0::ISehIccc",
+        "vendor.samsung.hardware.tlc.ucm@2.0::ISehUcm",
+        "vendor.samsung.hardware.wifi@2.0::ISehWifi",
+        "vendor.samsung.hardware.wifi@2.1::ISehWifi",
+        "vendor.samsung.hardware.wifi@2.2::ISehWifi",
+        "vendor.samsung.hardware.wifi@2.3::ISehWifi",
+    ],
+}

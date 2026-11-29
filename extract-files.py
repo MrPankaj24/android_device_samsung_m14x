@@ -108,7 +108,7 @@ blob_fixups: blob_fixups_user_type = {
     # Android 13 but is unlock() on Android 16, where lock(ycbcr) moved to 0x48
     'vendor/lib64/libexynosgraphicbuffer.so': blob_fixup()
         .add_needed('libui_shim.so')
-        .binary_regex_replace(b'\x08\x00\x40\xf9\x08\)\x40\xf9', b'\x08\x00\x40\xf9\x08\x25\x40\xf9'),
+        .binary_regex_replace(b'\x08\x00\x40\xf9\x08\x29\x40\xf9', b'\x08\x00\x40\xf9\x08\x25\x40\xf9'),
     'vendor/lib64/libSecC2ComponentStore.so': blob_fixup()
         .binary_regex_replace(b'_ZN17C2PooledBlockPool', b'_ZN17C2PooledBlockPoox')
         .add_needed('libsecc2_shim.so'),
