@@ -99,7 +99,8 @@ PRODUCT_CHARACTERISTICS := nosdcard
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
-    $(LOCAL_PATH)
+    $(LOCAL_PATH) \
+    $(LOCAL_PATH)/usb
 
 # Overlay placeholders
 DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
