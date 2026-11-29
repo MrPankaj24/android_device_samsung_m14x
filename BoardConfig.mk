@@ -39,7 +39,7 @@ BOARD_KERNEL_SECOND_OFFSET := 0xf0000000
 BOARD_KERNEL_TAGS_OFFSET := 0x00000000
 BOARD_DTB_OFFSET := 0x01f00000
 BOARD_KERNEL_IMAGE_NAME := Image
-BOARD_KERNEL_CMDLINE := bootconfig loop.max_part=7 androidboot.hardware=s5e8535 firmware_class.path=/vendor/firmware
+BOARD_KERNEL_CMDLINE := bootconfig loop.max_part=7 androidboot.hardware=s5e8535 androidboot.usbcontroller=13200000.dwc3 firmware_class.path=/vendor/firmware
 TARGET_KERNEL_ARCH := arm64
 TARGET_KERNEL_HEADER_ARCH := arm64
 TARGET_KERNEL_SOURCE := kernel/samsung/s5e8535
@@ -161,6 +161,9 @@ BOARD_SYSTEM_EXT_SEPOLICY_PREBUILT_DIRS := $(DEVICE_PATH)/sepolicy/prebuilt_api
 
 # Wi-Fi: AOSP hostapd is only built when a driver is set
 BOARD_HOSTAPD_DRIVER := NL80211
+
+# USB gadget (Samsung AIDL USB HAL)
+$(call soong_config_set,samsungUsbGadgetVars,gadget_name,13200000.dwc3)
 
 # OTA releasetools (flash dtbo, init_boot, vendor_boot, vbmeta)
 TARGET_RELEASETOOLS_EXTENSIONS := $(DEVICE_PATH)/releasetools

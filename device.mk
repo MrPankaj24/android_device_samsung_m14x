@@ -40,6 +40,8 @@ PRODUCT_PACKAGES += \
     android.hardware.graphics.composer@2.4-service \
     android.hardware.memtrack-service.example \
     android.hardware.sensors@2.0-service.multihal \
+    android.hardware.usb-service.samsung \
+    android.hardware.usb.gadget-service.samsung \
     hostapd \
     WifiOverlayM14x \
     libsec-ril \
@@ -82,6 +84,10 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/ramdisk_stub.mk)
 ifneq ($(wildcard $(LOCAL_PATH)/rootdir/etc/init.s5e8535.rc),)
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/init.s5e8535.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.s5e8535.rc
+endif
+ifneq ($(wildcard $(LOCAL_PATH)/rootdir/etc/init.s5e8535.usb.rc),)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/etc/init.s5e8535.usb.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.s5e8535.usb.rc
 endif
 ifneq ($(wildcard $(LOCAL_PATH)/rootdir/etc/ueventd.s5e8535.rc),)
 PRODUCT_COPY_FILES += \

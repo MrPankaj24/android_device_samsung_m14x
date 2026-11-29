@@ -10,3 +10,7 @@ persist.dbg.allow_ims_off=1
 # Moved from vendor: vendor_init may not set these
 ro.input.resampling=0
 ro.sf.blurs_are_expensive=1
+
+# Early bringup ADB debugging over 13200000.dwc3
+persist.sys.usb.config=adb
+ro.adb.secure=0
