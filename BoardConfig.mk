@@ -33,8 +33,13 @@ TARGET_FLATTEN_APEX := true
 # Kernel
 BOARD_KERNEL_BASE := 0x10000000
 BOARD_KERNEL_PAGESIZE := 4096
+BOARD_KERNEL_OFFSET := 0x00008000
+BOARD_RAMDISK_OFFSET := 0x00000000
+BOARD_KERNEL_SECOND_OFFSET := 0xf0000000
+BOARD_KERNEL_TAGS_OFFSET := 0x00000000
+BOARD_DTB_OFFSET := 0x01f00000
 BOARD_KERNEL_IMAGE_NAME := Image
-BOARD_KERNEL_CMDLINE := androidboot.hardware=s5e8535 firmware_class.path=/vendor/firmware
+BOARD_KERNEL_CMDLINE := bootconfig loop.max_part=7 androidboot.hardware=s5e8535 firmware_class.path=/vendor/firmware
 TARGET_KERNEL_ARCH := arm64
 TARGET_KERNEL_HEADER_ARCH := arm64
 TARGET_KERNEL_SOURCE := kernel/samsung/s5e8535
@@ -46,7 +51,10 @@ TARGET_KERNEL_LLVM_BINUTILS := true
 # Stock vendor modules load by symbol CRC (modversions); keep the GKI release suffix
 TARGET_KERNEL_ADDITIONAL_FLAGS := LLVM=1 LLVM_IAS=1 TARGET_SOC=s5e8535 BRANCH=android13-5.15 KMI_GENERATION=3 LOCALVERSION=-31192385 KCFLAGS="-Wno-error -Wno-strict-prototypes -Wno-implicit-int"
 BOARD_BOOT_HEADER_VERSION := 4
-BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
+BOARD_MKBOOTIMG_ARGS += --kernel_offset $(BOARD_KERNEL_OFFSET) --ramdisk_offset $(BOARD_RAMDISK_OFFSET)
+BOARD_MKBOOTIMG_ARGS += --tags_offset $(BOARD_KERNEL_TAGS_OFFSET) --second_offset $(BOARD_KERNEL_SECOND_OFFSET)
+BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION) --pagesize $(BOARD_KERNEL_PAGESIZE)
+BOARD_MKBOOTIMG_ARGS += --dtb_offset $(BOARD_DTB_OFFSET)
 
 
 # Boot / ramdisk (Android 13+ GKI style)
@@ -58,6 +66,13 @@ BOARD_USES_GENERIC_KERNEL_IMAGE := true
 BOARD_MOVE_GKI_AVB_KEYS_TO_VENDOR_BOOT := true
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 BOARD_USES_RECOVERY_AS_BOOT := false
+
+# First-stage vendor_boot dlkm fragment & vendor_dlkm module load order
+BOARD_VENDOR_RAMDISK_FRAGMENTS := dlkm
+BOARD_VENDOR_RAMDISK_FRAGMENT.dlkm.KERNEL_MODULE_DIRS := top
+BOOT_KERNEL_MODULES := $(shell cat $(DEVICE_PATH)/configs/vendor_boot_modules.load)
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(BOOT_KERNEL_MODULES)
+BOARD_VENDOR_KERNEL_MODULES_LOAD := input_booster_lkm.ko tcp_bic.ko
 
 # Partitions (from live device / stock AP — refine after measuring images)
 BOARD_FLASH_BLOCK_SIZE := 4096
