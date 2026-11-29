@@ -40,7 +40,7 @@ TARGET_KERNEL_HEADER_ARCH := arm64
 TARGET_KERNEL_SOURCE := kernel/samsung/s5e8535
 BOARD_PREBUILT_DTBIMAGE_DIR := device/samsung/m14x/prebuilts/dtb
 BOARD_PREBUILT_DTBOIMAGE := device/samsung/m14x/prebuilts/dtbo.img
-TARGET_KERNEL_CONFIG := s5e8535-m14xnsxx_defconfig
+TARGET_KERNEL_CONFIG := m14x_defconfig
 TARGET_KERNEL_CLANG_COMPILE := true
 TARGET_KERNEL_LLVM_BINUTILS := true
 # Stock vendor modules load by symbol CRC (modversions); keep the GKI release suffix
