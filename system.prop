@@ -13,4 +13,3 @@ ro.sf.blurs_are_expensive=1
 
 # Early bringup ADB debugging over 13200000.dwc3
 persist.sys.usb.config=adb
-ro.adb.secure=0
