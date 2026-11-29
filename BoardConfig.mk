@@ -143,6 +143,9 @@ BOARD_SYSTEM_EXT_SEPOLICY_PREBUILT_DIRS := $(DEVICE_PATH)/sepolicy/prebuilt_api
 # Wi-Fi: AOSP hostapd is only built when a driver is set
 BOARD_HOSTAPD_DRIVER := NL80211
 
+# OTA releasetools (flash dtbo, init_boot, vendor_boot, vbmeta)
+TARGET_RELEASETOOLS_EXTENSIONS := $(DEVICE_PATH)/releasetools
+
 # Inherit from proprietary vendor when present
 -include vendor/samsung/m14x/BoardConfigVendor.mk
 TARGET_FS_CONFIG_GEN := device/samsung/m14x/config.fs
