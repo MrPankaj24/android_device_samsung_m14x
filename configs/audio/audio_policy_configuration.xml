@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <audioPolicyConfiguration version="7.0" xmlns:xi="http://www.w3.org/2001/XInclude">
-    <globalConfiguration speaker_drc_enabled="true" />
+    <globalConfiguration speaker_drc_enabled="true" call_screen_mode_supported="true" />
     <modules>
         <module halVersion="3.0" name="primary">
             <attachedDevices>
@@ -11,18 +11,70 @@
             </attachedDevices>
             <defaultOutputDevice>Speaker</defaultOutputDevice>
             <mixPorts>
-                <mixPort flags="AUDIO_OUTPUT_FLAG_PRIMARY AUDIO_OUTPUT_FLAG_DEEP_BUFFER" name="primary-out" role="source">
-                    <profile channelMasks="AUDIO_CHANNEL_OUT_STEREO" format="AUDIO_FORMAT_PCM_16_BIT" name="" samplingRates="48000" />
+                <!-- Playback(Output) Streams -->
+                <mixPort name="primary output" role="source" flags="AUDIO_OUTPUT_FLAG_PRIMARY">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
                 </mixPort>
-                <mixPort flags="AUDIO_OUTPUT_FLAG_FAST" name="fast" role="source">
-                    <profile channelMasks="AUDIO_CHANNEL_OUT_STEREO" format="AUDIO_FORMAT_PCM_16_BIT" name="" samplingRates="48000" />
+                <mixPort name="deep_buffer" role="source" flags="AUDIO_OUTPUT_FLAG_DEEP_BUFFER">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
                 </mixPort>
-                <mixPort name="primary-in" role="sink">
-                    <profile channelMasks="AUDIO_CHANNEL_IN_MONO AUDIO_CHANNEL_IN_STEREO AUDIO_CHANNEL_IN_FRONT_BACK" format="AUDIO_FORMAT_PCM_16_BIT" name="" samplingRates="8000 11025 12000 16000 22050 24000 32000 44100 48000" />
+                <mixPort name="fast" role="source" flags="AUDIO_OUTPUT_FLAG_FAST">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
                 </mixPort>
-                <mixPort flags="AUDIO_OUTPUT_FLAG_DIRECT AUDIO_OUTPUT_FLAG_MMAP_NOIRQ" name="mmap_no_irq_out" role="source">
-                    <profile channelMasks="AUDIO_CHANNEL_OUT_STEREO" format="AUDIO_FORMAT_PCM_16_BIT" name="" samplingRates="48000" />
+                <mixPort name="hdmi" role="source" flags="AUDIO_OUTPUT_FLAG_MULTI_CH">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO AUDIO_CHANNEL_OUT_5POINT1" />
                 </mixPort>
+                <mixPort name="mmap_no_irq_out" role="source" flags="AUDIO_OUTPUT_FLAG_DIRECT AUDIO_OUTPUT_FLAG_MMAP_NOIRQ">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
+                </mixPort>
+                <mixPort name="hifi_playback" role="source" />
+                <mixPort name="direct_pcm" role="source" flags="AUDIO_OUTPUT_FLAG_DIRECT">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="8000 16000 32000 44100 48000 96000 192000 384000"
+                             channelMasks="AUDIO_CHANNEL_OUT_5POINT1 AUDIO_CHANNEL_OUT_6POINT1 AUDIO_CHANNEL_OUT_7POINT1" />
+                    <profile name="" format="AUDIO_FORMAT_PCM_8_24_BIT"
+                             samplingRates="8000 16000 32000 44100 48000 96000 192000 384000"
+                             channelMasks="AUDIO_CHANNEL_OUT_5POINT1 AUDIO_CHANNEL_OUT_6POINT1 AUDIO_CHANNEL_OUT_7POINT1" />
+                    <profile name="" format="AUDIO_FORMAT_PCM_32_BIT"
+                             samplingRates="8000 16000 32000 44100 48000 96000 192000 384000"
+                             channelMasks="AUDIO_CHANNEL_OUT_5POINT1 AUDIO_CHANNEL_OUT_6POINT1 AUDIO_CHANNEL_OUT_7POINT1" />
+                </mixPort>
+                <mixPort name="compressed_offload" role="source"
+                         flags="AUDIO_OUTPUT_FLAG_DIRECT AUDIO_OUTPUT_FLAG_COMPRESS_OFFLOAD AUDIO_OUTPUT_FLAG_NON_BLOCKING">
+                    <profile name="" format="AUDIO_FORMAT_MP3"
+                             samplingRates="11025 16000 22050 32000 44100 48000"
+                             channelMasks="AUDIO_CHANNEL_OUT_MONO AUDIO_CHANNEL_OUT_STEREO AUDIO_CHANNEL_OUT_2POINT1 AUDIO_CHANNEL_OUT_QUAD AUDIO_CHANNEL_OUT_PENTA AUDIO_CHANNEL_OUT_5POINT1 AUDIO_CHANNEL_OUT_6POINT1 AUDIO_CHANNEL_OUT_7POINT1" />
+                    <profile name="" format="AUDIO_FORMAT_FLAC"
+                             samplingRates="8000 11025 12000 16000 22050 24000 32000 44100 48000"
+                             channelMasks="AUDIO_CHANNEL_OUT_STEREO AUDIO_CHANNEL_OUT_MONO" />
+                    <profile name="" format="AUDIO_FORMAT_AAC_LC"
+                             samplingRates="8000 11025 12000 16000 22050 24000 32000 44100 48000"
+                             channelMasks="AUDIO_CHANNEL_OUT_STEREO AUDIO_CHANNEL_OUT_MONO" />
+                    <profile name="" format="AUDIO_FORMAT_AAC_HE_V1"
+                             samplingRates="8000 11025 12000 16000 22050 24000 32000 44100 48000"
+                             channelMasks="AUDIO_CHANNEL_OUT_STEREO AUDIO_CHANNEL_OUT_MONO" />
+                    <profile name="" format="AUDIO_FORMAT_AAC_HE_V2"
+                             samplingRates="8000 11025 12000 16000 22050 24000 32000 44100 48000"
+                             channelMasks="AUDIO_CHANNEL_OUT_STEREO AUDIO_CHANNEL_OUT_MONO" />
+                </mixPort>
+
+                <!-- Capture(Input) Streams -->
+                <mixPort name="primary input" role="sink">
+                    <profile name="primary_in" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="8000 11025 12000 16000 22050 24000 32000 44100 48000"
+                             channelMasks="AUDIO_CHANNEL_IN_MONO AUDIO_CHANNEL_IN_STEREO AUDIO_CHANNEL_IN_FRONT_BACK" />
+                </mixPort>
+                <mixPort name="mmap_no_irq_in" role="sink" flags="AUDIO_INPUT_FLAG_MMAP_NOIRQ">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="8000 16000 32000 44100 48000"
+                             channelMasks="AUDIO_CHANNEL_IN_MONO AUDIO_CHANNEL_IN_STEREO AUDIO_CHANNEL_IN_FRONT_BACK" />
+                </mixPort>
+                <mixPort name="hifi_input" role="sink" />
             </mixPorts>
             <devicePorts>
                 <devicePort role="sink" tagName="Earpiece" type="AUDIO_DEVICE_OUT_EARPIECE">
@@ -30,26 +82,39 @@
                 </devicePort>
                 <devicePort role="sink" tagName="Speaker" type="AUDIO_DEVICE_OUT_SPEAKER">
                     <profile channelMasks="AUDIO_CHANNEL_OUT_STEREO" format="AUDIO_FORMAT_PCM_16_BIT" name="" samplingRates="48000" />
+                    <profile channelMasks="AUDIO_CHANNEL_OUT_STEREO" format="AUDIO_FORMAT_PCM_8_24_BIT" name="" samplingRates="48000" />
                 </devicePort>
                 <devicePort role="sink" tagName="Wired Headset" type="AUDIO_DEVICE_OUT_WIRED_HEADSET">
                     <profile channelMasks="AUDIO_CHANNEL_OUT_STEREO" format="AUDIO_FORMAT_PCM_16_BIT" name="" samplingRates="48000" />
                 </devicePort>
-                <devicePort role="sink" tagName="Wired Headphone" type="AUDIO_DEVICE_OUT_WIRED_HEADPHONE">
+                <devicePort role="sink" tagName="Wired Headphones" type="AUDIO_DEVICE_OUT_WIRED_HEADPHONE">
                     <profile channelMasks="AUDIO_CHANNEL_OUT_STEREO" format="AUDIO_FORMAT_PCM_16_BIT" name="" samplingRates="48000" />
                 </devicePort>
-                <devicePort role="sink" tagName="Bt Sco All" type="AUDIO_DEVICE_OUT_BLUETOOTH_SCO_HEADSET">
+                <devicePort role="sink" tagName="BT SCO" type="AUDIO_DEVICE_OUT_BLUETOOTH_SCO">
+                    <profile channelMasks="AUDIO_CHANNEL_OUT_STEREO" format="AUDIO_FORMAT_PCM_16_BIT" name="" samplingRates="48000" />
+                </devicePort>
+                <devicePort role="sink" tagName="BT SCO Headset" type="AUDIO_DEVICE_OUT_BLUETOOTH_SCO_HEADSET">
+                    <profile channelMasks="AUDIO_CHANNEL_OUT_STEREO" format="AUDIO_FORMAT_PCM_16_BIT" name="" samplingRates="48000" />
+                </devicePort>
+                <devicePort role="sink" tagName="BT SCO Car Kit" type="AUDIO_DEVICE_OUT_BLUETOOTH_SCO_CARKIT">
                     <profile channelMasks="AUDIO_CHANNEL_OUT_STEREO" format="AUDIO_FORMAT_PCM_16_BIT" name="" samplingRates="48000" />
                 </devicePort>
                 <devicePort role="sink" tagName="Aux Device Out" type="AUDIO_DEVICE_OUT_AUX_DIGITAL">
                     <profile channelMasks="AUDIO_CHANNEL_OUT_MONO AUDIO_CHANNEL_OUT_STEREO AUDIO_CHANNEL_OUT_2POINT1 AUDIO_CHANNEL_OUT_QUAD AUDIO_CHANNEL_OUT_PENTA AUDIO_CHANNEL_OUT_5POINT1 AUDIO_CHANNEL_OUT_6POINT1 AUDIO_CHANNEL_OUT_7POINT1" format="AUDIO_FORMAT_PCM_16_BIT" name="" samplingRates="44100 48000 64000 88200 96000 128000 176400 192000" />
                 </devicePort>
-                <devicePort role="source" tagName="Built-In Mic" type="AUDIO_DEVICE_IN_BUILTIN_MIC">
+                <!-- USB Devices -->
+                <devicePort tagName="USB Device Out" type="AUDIO_DEVICE_OUT_USB_DEVICE" role="sink" />
+                <devicePort tagName="USB Headset Out" type="AUDIO_DEVICE_OUT_USB_HEADSET" role="sink" />
+                <devicePort tagName="USB Device In" type="AUDIO_DEVICE_IN_USB_DEVICE" role="source" />
+                <devicePort tagName="USB Headset In" type="AUDIO_DEVICE_IN_USB_HEADSET" role="source" />
+
+                <devicePort role="source" tagName="Built-In Mic" type="AUDIO_DEVICE_IN_BUILTIN_MIC" default="true">
                     <profile channelMasks="AUDIO_CHANNEL_IN_MONO AUDIO_CHANNEL_IN_STEREO AUDIO_CHANNEL_IN_FRONT_BACK" format="AUDIO_FORMAT_PCM_16_BIT" name="" samplingRates="8000 11025 12000 16000 22050 24000 32000 44100 48000" />
                 </devicePort>
                 <devicePort role="source" tagName="Wired Headset Mic" type="AUDIO_DEVICE_IN_WIRED_HEADSET">
                     <profile channelMasks="AUDIO_CHANNEL_IN_MONO AUDIO_CHANNEL_IN_STEREO AUDIO_CHANNEL_IN_FRONT_BACK" format="AUDIO_FORMAT_PCM_16_BIT" name="" samplingRates="8000 11025 12000 16000 22050 24000 32000 44100 48000" />
                 </devicePort>
-                <devicePort role="source" tagName="Bt Sco Headset Mic" type="AUDIO_DEVICE_IN_BLUETOOTH_SCO_HEADSET">
+                <devicePort role="source" tagName="BT SCO Headset Mic" type="AUDIO_DEVICE_IN_BLUETOOTH_SCO_HEADSET">
                     <profile channelMasks="AUDIO_CHANNEL_IN_MONO AUDIO_CHANNEL_IN_STEREO AUDIO_CHANNEL_IN_FRONT_BACK" format="AUDIO_FORMAT_PCM_16_BIT" name="" samplingRates="8000 11025 12000 16000 22050 24000 32000 44100 48000" />
                 </devicePort>
                 <devicePort role="source" tagName="Aux Device In" type="AUDIO_DEVICE_IN_AUX_DIGITAL">
@@ -58,17 +123,38 @@
                 <devicePort role="source" tagName="Voice Call Mic" type="AUDIO_DEVICE_IN_VOICE_CALL">
                     <profile channelMasks="AUDIO_CHANNEL_IN_MONO AUDIO_CHANNEL_IN_STEREO AUDIO_CHANNEL_IN_FRONT_BACK" format="AUDIO_FORMAT_PCM_16_BIT" name="" samplingRates="8000 11025 12000 16000 22050 24000 32000 44100 48000" />
                 </devicePort>
-                <devicePort role="source" tagName="FM Mic" type="AUDIO_DEVICE_IN_FM_TUNER">
+                <devicePort role="source" tagName="FM Tuner" type="AUDIO_DEVICE_IN_FM_TUNER">
                     <profile channelMasks="AUDIO_CHANNEL_IN_MONO AUDIO_CHANNEL_IN_STEREO AUDIO_CHANNEL_IN_FRONT_BACK" format="AUDIO_FORMAT_PCM_16_BIT" name="" samplingRates="8000 11025 12000 16000 22050 24000 32000 44100 48000" />
                 </devicePort>
             </devicePorts>
             <routes>
-                <route sink="Earpiece" sources="primary-out,fast,mmap_no_irq_out" type="mix" />
-                <route sink="Speaker" sources="primary-out,fast,mmap_no_irq_out" type="mix" />
-                <route sink="Wired Headset" sources="primary-out,fast" type="mix" />
-                <route sink="Wired Headphone" sources="primary-out,fast" type="mix" />
-                <route sink="Bt Sco All" sources="primary-out,fast" type="mix" />
-                <route sink="primary-in" sources="Built-In Mic,Wired Headset Mic,Bt Sco Headset Mic,Aux Device In,Voice Call Mic,FM Mic" type="mix" />
+                <route type="mix" sink="Earpiece"
+                       sources="primary output,deep_buffer,fast" />
+                <route type="mix" sink="Speaker"
+                       sources="primary output,deep_buffer,fast,compressed_offload,mmap_no_irq_out" />
+                <route type="mix" sink="Wired Headset"
+                       sources="primary output,deep_buffer,fast,compressed_offload,mmap_no_irq_out" />
+                <route type="mix" sink="Wired Headphones"
+                       sources="primary output,deep_buffer,fast,compressed_offload,mmap_no_irq_out" />
+                <!-- USB Routes -->
+                <route type="mix" sink="USB Device Out"
+                       sources="primary output,deep_buffer,fast,compressed_offload,direct_pcm,hifi_playback,mmap_no_irq_out" />
+                <route type="mix" sink="USB Headset Out"
+                       sources="primary output,deep_buffer,fast,compressed_offload,direct_pcm,hifi_playback,mmap_no_irq_out" />
+                <route type="mix" sink="BT SCO"
+                       sources="primary output,deep_buffer,fast" />
+                <route type="mix" sink="BT SCO Headset"
+                       sources="primary output,deep_buffer,fast" />
+                <route type="mix" sink="BT SCO Car Kit"
+                       sources="primary output,deep_buffer,fast" />
+                <route type="mix" sink="Aux Device Out"
+                       sources="hdmi" />
+                <route type="mix" sink="primary input"
+                       sources="Built-In Mic,Wired Headset Mic,BT SCO Headset Mic,FM Tuner,Aux Device In,USB Device In,USB Headset In,Voice Call Mic" />
+                <route type="mix" sink="mmap_no_irq_in"
+                       sources="Built-In Mic,Wired Headset Mic,USB Device In,USB Headset In" />
+                <route type="mix" sink="hifi_input"
+                       sources="USB Device In,USB Headset In" />
             </routes>
         </module>
         <module halVersion="2.0" name="a2dpsink">
@@ -111,6 +197,7 @@
                 <route sink="r_submix input" sources="Remote Submix In" type="mix" />
             </routes>
         </module>
+        <xi:include href="usb_audio_policy_configuration.xml" />
         <xi:include href="bluetooth_audio_policy_configuration_7_0.xml" />
     </modules>
     <xi:include href="audio_policy_volumes.xml" />
