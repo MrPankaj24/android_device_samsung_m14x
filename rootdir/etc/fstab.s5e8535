@@ -8,11 +8,13 @@ system		/system		f2fs	ro	wait,logical,first_stage_mount,avb=vbmeta_system,avb_ke
 system		/system		ext4	ro	wait,logical,first_stage_mount,avb=vbmeta_system,avb_keys=/avb/q-gsi.avbpubkey:/avb/r-gsi.avbpubkey:/avb/s-gsi.avbpubkey
 vendor		/vendor		erofs	ro	wait,logical,first_stage_mount,avb=vbmeta_system
 system_ext	/system_ext	erofs	ro	wait,logical,first_stage_mount,avb=vbmeta_system
+system_ext	/system_ext	ext4	ro	wait,logical,first_stage_mount,avb=vbmeta_system
 system_dlkm	/system_dlkm	erofs	ro	wait,avb,logical,first_stage_mount
 system_dlkm	/system_dlkm	f2fs	ro	wait,avb,logical,first_stage_mount
 system_dlkm	/system_dlkm	ext4	ro	wait,avb,logical,first_stage_mount
 vendor_dlkm	/vendor_dlkm	erofs	ro	wait,avb,logical,first_stage_mount
 product		/product	erofs	ro	wait,avb,logical,first_stage_mount
+product		/product	ext4	ro	wait,avb,logical,first_stage_mount
 odm		/odm		erofs	ro	wait,avb,logical,first_stage_mount
 
 /dev/block/by-name/boot			/boot		emmc	defaults	first_stage_mount,formattable,avb=boot
