@@ -159,8 +159,14 @@ SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 # Stock vendor policy targets API 33 Samsung system_ext types
 BOARD_SYSTEM_EXT_SEPOLICY_PREBUILT_DIRS := $(DEVICE_PATH)/sepolicy/prebuilt_api
 
-# Wi-Fi: AOSP hostapd is only built when a driver is set
-BOARD_HOSTAPD_DRIVER := NL80211
+# Wi-Fi (Samsung SLSI WLBT + AOSP AIDL Wi-Fi HAL)
+BOARD_WLAN_DEVICE                := slsi
+BOARD_WPA_SUPPLICANT_DRIVER      := NL80211
+BOARD_WPA_SUPPLICANT_PRIVATE_LIB := lib_driver_cmd_slsi
+BOARD_HOSTAPD_DRIVER             := NL80211
+BOARD_HOSTAPD_PRIVATE_LIB        := $(BOARD_WPA_SUPPLICANT_PRIVATE_LIB)
+WPA_SUPPLICANT_VERSION           := VER_0_8_X
+WIFI_HIDL_FEATURE_DUAL_INTERFACE := true
 
 # USB gadget (Samsung AIDL USB HAL)
 $(call soong_config_set,samsungUsbGadgetVars,gadget_name,13200000.dwc3)

@@ -63,3 +63,6 @@ ro.telephony.default_cdma_sub=0
 ro.telephony.default_network=26
 ro.vendor.epdg.support=true
 ro.vendor.sec.radio.def_network=26
+
+# Wi-Fi: wlbt driver exposes wlan0..wlan3 without swlan0; lock SAP iface before macloader runs
+ro.vendor.wifi.sap.interface=wlan1

@@ -36,13 +36,16 @@ PRODUCT_PACKAGES += \
     android.hardware.audio@7.0-impl \
     android.hardware.audio.effect@7.0-impl \
     android.hardware.bluetooth.audio-impl \
+    audio.bluetooth.default \
     android.hardware.drm-service.clearkey \
     android.hardware.graphics.composer@2.4-service \
     android.hardware.memtrack-service.example \
     android.hardware.sensors@2.0-service.multihal \
     android.hardware.usb-service.samsung \
     android.hardware.usb.gadget-service.samsung \
+    android.hardware.wifi-service \
     hostapd \
+    TetheringOverlayM14x \
     WifiOverlayM14x \
     libsec-ril \
     libsecc2_shim \
@@ -100,7 +103,11 @@ PRODUCT_CHARACTERISTICS := nosdcard
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
-    $(LOCAL_PATH)/usb
+    $(LOCAL_PATH)/usb \
+    hardware/samsung_slsi/scsc_wifibt/wifi_hal \
+    hardware/samsung_slsi/scsc_wifibt/wpa_supplicant_lib
+
+PRODUCT_CFI_INCLUDE_PATHS += hardware/samsung_slsi/scsc_wifibt/wpa_supplicant_lib
 
 # Overlay placeholders
 DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
@@ -110,13 +117,8 @@ PRODUCT_ENFORCE_RRO_TARGETS := *
 # makefile so these win over the proprietary copies.
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
-    $(LOCAL_PATH)/configs/audio/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml
+    $(LOCAL_PATH)/configs/audio/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml \
+    frameworks/av/services/audiopolicy/config/bluetooth_audio_policy_configuration_7_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/bluetooth_audio_policy_configuration_7_0.xml
 
 # Inherit proprietary blobs when extracted
 $(call inherit-product-if-exists, vendor/samsung/m14x/m14x-vendor.mk)
-
-# MindTheGapps (optional): git clone -b baklava https://gitlab.com/MindTheGapps/vendor_gapps vendor/gapps
-# crDroid's LatinIME already defines libjni_latinimegoogle, so drop MindTheGapps' copy:
-#   perl -0pi -e 's/cc_prebuilt_library_shared \{\n    name: "libjni_latinimegoogle".*?\n\}\n\n?//s' vendor/gapps/arm64/Android.bp
-#   sed -i -e 's/Phonesky \\/Phonesky/' -e '/libjni_latinimegoogle/d' vendor/gapps/arm64/arm64-vendor.mk
-$(call inherit-product-if-exists, vendor/gapps/arm64/arm64-vendor.mk)
