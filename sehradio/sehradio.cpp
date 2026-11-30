@@ -6,6 +6,7 @@
 #include <android/binder_manager.h>
 #include <android/binder_process.h>
 #include <android/binder_stability.h>
+#include <android/binder_status.h>
 #include <log/log.h>
 #include <string.h>
 #include <unistd.h>
@@ -19,7 +20,9 @@ static const std::string kPkg = "vendor.samsung.hardware.radio.network.";
 
 static binder_status_t onTransact(AIBinder*, transaction_code_t code, const AParcel*, AParcel* out) {
     if (code == FIRST_CALL_TRANSACTION + 16777214) {  // getInterfaceVersion
-        AParcel_writeStatusHeader(out, nullptr);
+        AStatus* st = AStatus_newOk();
+        AParcel_writeStatusHeader(out, st);
+        AStatus_delete(st);
         return AParcel_writeInt32(out, 1);
     }
     return STATUS_OK;
