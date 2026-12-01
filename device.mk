@@ -125,10 +125,5 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/audio/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml \
     frameworks/av/services/audiopolicy/config/bluetooth_audio_policy_configuration_7_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/bluetooth_audio_policy_configuration_7_0.xml
 
-ifneq ($(wildcard $(LOCAL_PATH)/adb_keys),)
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/adb_keys:$(TARGET_COPY_OUT_PRODUCT)/etc/security/adb_keys
-endif
-
 # Inherit proprietary blobs when extracted
 $(call inherit-product-if-exists, vendor/samsung/m14x/m14x-vendor.mk)
