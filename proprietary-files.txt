@@ -600,7 +600,6 @@ vendor/lib64/hw/android.hardware.bluetooth@1.0-impl.so:vendor/lib64/hw/android.h
 vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl.so
 vendor/lib64/hw/android.hardware.graphics.allocator@4.0-impl.so
 vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl.so
-vendor/lib64/hw/android.hardware.renderscript@1.0-impl.so
 vendor/lib64/hw/audio.bluetooth.default.so
 vendor/lib64/hw/audio.primary.default.so
 vendor/lib64/hw/audio.primary.s5e8535.so
@@ -999,7 +998,6 @@ vendor/lib/hw/android.hardware.audio.effect@7.0-impl.so
 vendor/lib/hw/android.hardware.gatekeeper@1.0-impl.so
 vendor/lib/hw/android.hardware.graphics.allocator@4.0-impl.so
 vendor/lib/hw/android.hardware.graphics.mapper@4.0-impl.so
-vendor/lib/hw/android.hardware.renderscript@1.0-impl.so
 vendor/lib/hw/android.hardware.soundtrigger@2.0-impl.so
 vendor/lib/hw/audio.bluetooth.default.so
 vendor/lib/hw/audio.primary.default.so
