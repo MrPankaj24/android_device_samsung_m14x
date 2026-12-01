@@ -43,6 +43,8 @@ BOARD_KERNEL_CMDLINE := bootconfig loop.max_part=7 androidboot.hardware=s5e8535 
 TARGET_KERNEL_ARCH := arm64
 TARGET_KERNEL_HEADER_ARCH := arm64
 TARGET_KERNEL_SOURCE := kernel/samsung/s5e8535
+TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilts/kernel
+TARGET_FORCE_PREBUILT_KERNEL := true
 BOARD_PREBUILT_DTBIMAGE_DIR := device/samsung/m14x/prebuilts/dtb
 BOARD_PREBUILT_DTBOIMAGE := device/samsung/m14x/prebuilts/dtbo.img
 TARGET_KERNEL_CONFIG := m14x_defconfig
@@ -71,7 +73,9 @@ BOARD_USES_RECOVERY_AS_BOOT := false
 BOARD_VENDOR_RAMDISK_FRAGMENTS := dlkm
 BOARD_VENDOR_RAMDISK_FRAGMENT.dlkm.KERNEL_MODULE_DIRS := top
 BOOT_KERNEL_MODULES := $(shell cat $(DEVICE_PATH)/configs/vendor_boot_modules.load)
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(foreach m,$(BOOT_KERNEL_MODULES),$(DEVICE_PATH)/prebuilts/modules/$(m))
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(BOOT_KERNEL_MODULES)
+BOARD_VENDOR_KERNEL_MODULES := $(DEVICE_PATH)/prebuilts/modules/tcp_bic.ko $(DEVICE_PATH)/prebuilts/modules/tcp_htcp.ko
 BOARD_VENDOR_KERNEL_MODULES_LOAD := input_booster_lkm.ko tcp_bic.ko
 
 # Partitions (from live device / stock AP — refine after measuring images)
