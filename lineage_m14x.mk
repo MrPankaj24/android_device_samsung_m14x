@@ -18,5 +18,3 @@ PRODUCT_BRAND := samsung
 PRODUCT_MODEL := SM-M146B
 
 PRODUCT_GMS_CLIENTID_BASE := android-samsung-ss
-
-BUILD_FINGERPRINT := samsung/m14xnsxx/m14x:15/AP3A.240905.015.A2/M146BXXSDDZE4:user/release-keys
