@@ -12,6 +12,11 @@ PRODUCT_MANUFACTURER := samsung
 # Shipping API (vendor is VNDK 33 / first_api 33)
 PRODUCT_SHIPPING_API_LEVEL := 33
 
+# Project24 prebuilt kernel enables custom configs (IP6_NF_NAT, SYSVIPC, MODULE_FORCE_UNLOAD);
+# skip strict OTA kernel FCM check and explicitly keep UFFD GC enabled for 5.15 GKI
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+PRODUCT_ENABLE_UFFD_GC := true
+
 # A/B — this device is A-only dynamic partitions
 AB_OTA_UPDATER := false
 
