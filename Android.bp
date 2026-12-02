@@ -73,6 +73,7 @@ prebuilt_hidl_interfaces {
     name: "hidl_samsung_m14x_interfaces",
     interfaces: [
         "vendor.samsung.hardware.bluetooth@2.0::ISehBluetooth",
+        "vendor.samsung.hardware.nfc@2.0::ISehNfc",
         "vendor.samsung.hardware.security.drk@2.0::ISehDrk",
         "vendor.samsung.hardware.tlc.iccc@1.0::ISehIccc",
         "vendor.samsung.hardware.tlc.ucm@2.0::ISehUcm",
