@@ -39,6 +39,7 @@ vendor/bin/hw/gpsd
 vendor/bin/hw/gps.sh
 vendor/bin/hw/macloader
 vendor/bin/hw/mfgloader
+vendor/bin/hw/nxp.android.hardware.nfc@1.2-service
 vendor/bin/hw/rild:vendor/bin/hw/rild_exynos
 vendor/bin/hw/samsung.hardware.media.c2@1.2-service
 vendor/bin/hw/samsung.software.media.c2@1.0-service
@@ -160,6 +161,7 @@ vendor/etc/init/hyper-default-sec.rc
 vendor/etc/init/init.baseband.rc
 vendor/etc/init/init.fingerprint.rc
 vendor/etc/init/init.gps.rc
+vendor/etc/init/init.nfc.samsung.rc
 vendor/etc/init/init.ramplus.rc
 vendor/etc/init/init.sensorhub.rc
 vendor/etc/init/init.vendor.onebinary.rc
@@ -167,6 +169,7 @@ vendor/etc/init/init.vendor.rilcommon.rc
 vendor/etc/init/init.vendor.sysfw.rc
 vendor/etc/init.insmod.s5e8535.cfg
 vendor/etc/init/lights-default-sec.rc
+vendor/etc/init/nxp.android.hardware.nfc@1.2-service.rc
 vendor/etc/init/pa_daemon_teegris.rc
 vendor/etc/init/power-default-sec.rc
 vendor/etc/init/samsung.hardware.media.c2@1.2-service.rc
@@ -201,6 +204,7 @@ vendor/etc/init/vendor.samsung_slsi.hardware.ExynosHWCServiceTW@1.0-service.rc
 vendor/etc/init/vndservicemanager.rc
 vendor/etc/init/wifi.rc
 vendor/etc/init/wifi_slsi.rc
+vendor/etc/libnfc-nxp.conf
 vendor/etc/linker.config.pb
 vendor/etc/locale/plmn_delta_eng.bin
 vendor/etc/locale/plmn_delta_zh-rCN.bin
@@ -225,6 +229,7 @@ vendor/etc/mixer_usb_white.xml
 vendor/etc/mkshrc
 vendor/etc/mtu-conf.xml
 vendor/etc/mvno_list.xml
+vendor/etc/nfc/libnfc-nxp_RF.conf
 vendor/etc/pdpcnt-conf.xml
 vendor/etc/permissions/android.hardware.bluetooth_le.xml
 vendor/etc/permissions/android.hardware.bluetooth.xml
@@ -326,6 +331,7 @@ vendor/etc/vintf/manifest/face-default-sec.xml
 vendor/etc/vintf/manifest/hyper-default-sec.xml
 vendor/etc/vintf/manifest/lights-default-sec.xml
 vendor/etc/vintf/manifest/manifest_android.hardware.drm-service.widevine.xml
+vendor/etc/vintf/manifest/nxp.android.hardware.nfc@1.2-service.xml
 vendor/etc/vintf/manifest/power-samsung.xml
 vendor/etc/vintf/manifest/secaudiohalaidl_manifest.xml
 vendor/etc/vintf/manifest/sec_c2_manifest_default0_1_2.xml
@@ -373,6 +379,7 @@ vendor/firmware/ft8720_m14x.bin
 vendor/firmware/ft8720_m14x_ramtest.bin
 vendor/firmware/listenbackeffect.bin
 vendor/firmware/mfc_fw.bin
+vendor/firmware/nfc/libpn557_fw.so
 vendor/firmware/nt36672_m14x_csot.bin
 vendor/firmware/nt36672_m14x_csot_mp.bin
 vendor/firmware/OD_V2.4.2_06_30_QVGA_RICE_VRA_RGB1P.bin
@@ -852,6 +859,7 @@ vendor/lib64/libz_stable.so
 vendor/lib64/mali_symlink.so
 vendor/lib64/mediacas/libclearkeycasplugin.so
 vendor/lib64/mediadrm/libdrmclearkeyplugin.so
+vendor/lib64/nfc_nci_nxpsn.so
 vendor/lib64/sensors.grip.so
 vendor/lib64/sensors.inputvirtual.so
 vendor/lib64/sensors.sensorhub.so
@@ -894,6 +902,7 @@ vendor/lib64/vendor.samsung.hardware.health-V1-ndk.so
 vendor/lib64/vendor.samsung.hardware.hyper-V2-ndk.so
 vendor/lib64/vendor.samsung.hardware.keymint-V2-ndk.so
 vendor/lib64/vendor.samsung.hardware.light-V1-ndk.so
+vendor/lib64/vendor.samsung.hardware.nfc@2.0.so
 vendor/lib64/vendor.samsung.hardware.radio.bridge-V1-ndk.so
 vendor/lib64/vendor.samsung.hardware.radio.channel-V1-ndk.so
 vendor/lib64/vendor.samsung.hardware.radio.data-V1-ndk.so
