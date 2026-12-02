@@ -1,0 +1,8 @@
+# Align runtime-added KernelSU/Zygisk module SELinux type IDs past 4094 so
+# priv_app (type ID 900, 10-bit hash bucket 787) does not collide in
+# SUSFS SUS_TYPE_HLIST when selinux_hide is enabled.
+type m14x_susfs_pad_0;
+type m14x_susfs_pad_1;
+type m14x_susfs_pad_2;
+type m14x_susfs_pad_3;
+type m14x_susfs_pad_4;
