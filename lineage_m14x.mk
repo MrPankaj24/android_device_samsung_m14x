@@ -32,6 +32,7 @@ WITH_PIXEL_LAUNCHER := false
 TARGET_USE_MAPS := true
 TARGET_USE_FILES := false
 TARGET_USE_GPHOTOS := true
+TARGET_USE_WALLPAPERS := true
 TARGET_SUPPORTED_REFRESH_RATES := 60,90
 
 # Device identifier. This must come after all inclusions
