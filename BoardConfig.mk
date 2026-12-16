@@ -39,3 +39,7 @@ TARGET_OTA_ASSERT_DEVICE := m14x
 
 # Prop
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
+
+# SurfaceFlinger refresh rates (90Hz PLS LCD)
+$(call soong_config_set,surfaceflinger,frame_rate_category_high,90)
+$(call soong_config_set,surfaceflinger,frame_rate_category_min,60)

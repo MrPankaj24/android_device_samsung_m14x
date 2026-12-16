@@ -17,6 +17,23 @@
 # Inherit device configuration
 $(call inherit-product, device/samsung/m14x/device.mk)
 
+# Lunaris AOSP configuration (Exynos 1330 / Default Full GMS)
+WITH_GMS := true
+WITH_BCR := true
+TARGET_OPTIMIZED_DEXOPT := true
+TARGET_ENABLE_BLUR := true
+TARGET_LOW_END_BLUR := true
+TARGET_CUSTOM_UDFPS := false
+SURFACE_FLINGER_BOOST := true
+USE_REALITY_ENGINE := false
+USE_ADVANCED_DISPLAY_COLOR := true
+WITH_GMS_COMMS_SUITE := false
+WITH_PIXEL_LAUNCHER := false
+TARGET_USE_MAPS := true
+TARGET_USE_FILES := false
+TARGET_USE_GPHOTOS := true
+TARGET_SUPPORTED_REFRESH_RATES := 60,90
+
 # Device identifier. This must come after all inclusions
 PRODUCT_NAME := lineage_m14x
 PRODUCT_DEVICE := m14x
@@ -25,3 +42,6 @@ PRODUCT_MODEL := SM-M146B
 PRODUCT_MANUFACTURER := samsung
 
 PRODUCT_GMS_CLIENTID_BASE := android-samsung
+
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.lunaris.maintainer=MrPankaj24
