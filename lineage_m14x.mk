@@ -42,7 +42,7 @@ PRODUCT_BRAND := samsung
 PRODUCT_MODEL := SM-M146B
 PRODUCT_MANUFACTURER := samsung
 
-PRODUCT_GMS_CLIENTID_BASE := android-samsung
+PRODUCT_GMS_CLIENTID_BASE := android-samsung-ss
 
 PRODUCT_PRODUCT_PROPERTIES += \
     ro.lunaris.maintainer=MrPankaj24
